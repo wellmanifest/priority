@@ -1,47 +1,77 @@
-"""Stable package namespace for the Wellmanifest priority reference library.
-
-The historical ``priority`` module remains the CLI implementation for the v1
-development line.  Consumers should import this namespace so the implementation
-can be split into modules without changing their imports.
-"""
+"""Stable package namespace for the Wellmanifest priority reference library."""
 
 from __future__ import annotations
 
-from priority import (
+from wellmanifest_priority.evaluation import (
+    Evaluated,
+    VerifiedEvaluation,
+    _condition_holds,
+    attestation_signing_bytes,
+    evaluate,
+    ranking_receipt,
+    ranking_receipt_v2,
+    verify_evaluation_attestation,
+)
+from wellmanifest_priority.parser import _load, _report, main, parse, render
+from wellmanifest_priority.primitives import (
+    ABSENT_POLICIES,
     CONTEXT_SCHEMA,
+    DURATION,
     EVALUATION_ATTESTATION_SCHEMA,
     EVALUATION_PREDICATE_TYPE,
+    EVENT_OPS,
+    Finding,
+    IDENTIFIER,
+    NUMERIC_OPS,
     RANKING_SCHEMA,
     RANKING_SCHEMA_V2,
     READINGS_COMPOSITION_SCHEMA,
     READINGS_SCHEMA,
+    RELATION_KINDS,
+    SCHEDULE_OPS,
     SCHEMA,
-    Evaluated,
-    EvaluationContext,
-    Finding,
-    Reading,
-    ReadingsEnvelope,
-    VerifiedEvaluation,
-    antagonisms,
-    attestation_signing_bytes,
+    SEMVER,
+    SIGNAL_KINDS,
+    TIERS,
+    TIER_RANK,
+    _DURATION_SECONDS,
+    _QUOTED,
+    _fmt,
+    _number,
+    _quote,
+    _split_keeping_quotes,
+    _timestamp,
+    _unquote,
     canonical_digest,
-    complementarity,
-    compose_readings,
     document_identity,
-    drift,
-    evaluate,
-    load_evaluation_context,
-    load_readings,
-    parse,
     parse_duration,
+)
+from wellmanifest_priority.projection import (
+    MARKER_BEGIN,
+    MARKER_END,
+    PROJECTION_TARGETS,
+    _jaccard,
+    antagonisms,
+    complementarity,
+    drift,
     project,
-    ranking_receipt,
-    ranking_receipt_v2,
-    render,
+    project_markdown,
+    project_markdown_block,
     select,
     splice,
+)
+from wellmanifest_priority.validation import (
+    DOCUMENT_KEYS,
+    EvaluationContext,
+    PRIORITY_KEYS,
+    Reading,
+    ReadingsEnvelope,
+    _condition_findings,
+    _duration_map,
+    compose_readings,
+    load_evaluation_context,
+    load_readings,
     validate,
-    verify_evaluation_attestation,
 )
 
 __version__ = "0.1.0.dev0"
@@ -72,6 +102,7 @@ __all__ = (
     "evaluate",
     "load_evaluation_context",
     "load_readings",
+    "main",
     "parse",
     "parse_duration",
     "project",

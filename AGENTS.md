@@ -1,34 +1,20 @@
-# AGENTS.md — wellmanifest/priority
+# AGENTS.md
 
-HOME wellmanifest, shape domain_pack.
-ADOPT wellmanifest/{dsl, new-project, project-ssot}.
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-## Rules
+- Repository: `wellmanifest/priority`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-1. This pack is **abstract**. No organization, product, domain, or repository
-   name appears in `docs/STANDARD.md`, `docs/GRAMMAR.md`, `schemas/**`, or
-   `src/priority.py`. Concrete adopters live in `examples/` only. A normative
-   surface naming an adopter is a defect, not a convenience.
-2. `effectModel` is `propose-only` and is not negotiable. The pack ranks and
-   explains; it never edits a repository.
-3. `unknownPolicy` is `reject`.
-4. A watcher, timer, or daemon implementing `docs/TRIGGERS.md` is a
-   `runtime_service` and **must not** home here.
-5. `schemas/{priority,readings,readings-composition,evaluation-context,ranking,ranking-v2,evaluation-attestation}.schema.json`
-   are normative sources and must stay in agreement with `src/priority.py`. A
-   schema nothing executes is a dead schema; the test suite asserts the
-   contracts agree on shipped examples.
-6. Every finding code declared in `dsl-manifest.json` has a document under
-   `docs/ERROR/` or `docs/CRITICAL/` explaining *why* it is a finding, not only
-   what triggered it.
-7. Artifact digests in `dsl-manifest.json` are recomputed whenever an owned file
-   changes. A stale digest silently disables the integrity check it exists to
-   provide.
+<!-- end wellmanifest:source-links:v1 -->
 
-## Conformance
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
 
-```sh
-PYTHONPATH=src python3 -m priority validate examples/standardization.priority.dsl
-PYTHONPATH=src python3 -m unittest discover -s tests
-python3 ../dsl/src/dsl_check.py validate --root . dsl-manifest.json
-```
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.

@@ -401,12 +401,37 @@
     {
       "path": "src/priority.py",
       "role": "normative-source",
-      "digest": "sha256:609795f061e4d735445db3f2e9f47ee60c9880a2e622b29e735d690acdfe77a6"
+      "digest": "sha256:d3e8a8481e11e2ed504df73013a02d9248d518ba236e30bf3676a41c250b67be"
     },
     {
       "path": "src/wellmanifest_priority/__init__.py",
       "role": "parser-contract",
-      "digest": "sha256:e652b1861e14b5c99412c99e41c1ee5604342214ea44a8ea6e3f072ae87bd4bd"
+      "digest": "sha256:cc0eec6fa973e4106adaac1ae1161e9037f34f6611f5f74c89005b8ee285ba5b"
+    },
+    {
+      "path": "src/wellmanifest_priority/evaluation.py",
+      "role": "parser-contract",
+      "digest": "sha256:7bbfc120c4bfa9bc2cedd00d6537419d7e099104b406813c81e166daf76f04d5"
+    },
+    {
+      "path": "src/wellmanifest_priority/parser.py",
+      "role": "parser-contract",
+      "digest": "sha256:10c7dbc114d0c3c6bc2b5b66e4274e7001cfbc40ca52723d85da8ebd8bd89f83"
+    },
+    {
+      "path": "src/wellmanifest_priority/primitives.py",
+      "role": "parser-contract",
+      "digest": "sha256:1c2960179010c29bf50b84dc3c70c9b5acc0c1281a09dab2beca0ac379f1a1e4"
+    },
+    {
+      "path": "src/wellmanifest_priority/projection.py",
+      "role": "parser-contract",
+      "digest": "sha256:2f0323e2cb85eb8fa905503e04ae016c2d3b1097d2fa0ab5b3ab40ee97746517"
+    },
+    {
+      "path": "src/wellmanifest_priority/validation.py",
+      "role": "parser-contract",
+      "digest": "sha256:84b699d49d66ecc3b8ebaf6bf9f47589d53eb88e918f5a4b6740f5e469bd0b83"
     }
   ]
 }
